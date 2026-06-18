@@ -538,6 +538,11 @@ O endpoint `GET /transacoes/` atende de uma vez aos requisitos de paginação e 
 GET /transacoes/?tipo=COMPRA_CARTAO&status=concluida&limit=10&offset=0
 ```
 
+### Auditoria — `/auditoria`
+| método | rota | descrição |
+|---|---|---|
+| GET | `/auditoria/` | lista com **filtros** (`tabela`, `ação`) + **paginação** |
+
 ---
 
 ## 10. Limitações Conhecidas
