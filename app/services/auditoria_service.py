@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from decimal import Decimal
-from app.repositories.auditoria_repository import criar_auditoria_repository
+from app.repositories.auditoria_repository import criar_auditoria_repository, listar_auditoria_repository
 from app.models.models import AuditoriaTabela, AuditoriaAcao, ContaStatus, CartaoStatus, TransacaoStatus
 
 def registrar_mudanca_status_service(db: Session, tabela: AuditoriaTabela, registro_id: int,
@@ -38,3 +38,6 @@ def registrar_mudanca_campo_service(db: Session, tabela: AuditoriaTabela, regist
         valor_antes=str(valor_antes),
         valor_depois=str(valor_depois),
     )
+
+def listar_auditoria_service(db: Session, limit: int, offset: int, tabela: AuditoriaTabela | None = None, acao: AuditoriaAcao | None = None):
+    return listar_auditoria_repository(db, limit, offset, tabela, acao)

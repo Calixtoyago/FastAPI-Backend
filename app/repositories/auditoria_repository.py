@@ -1,4 +1,5 @@
 from sqlalchemy.orm import Session
+from sqlalchemy import select
 from app.models.models import Auditoria, AuditoriaTabela, AuditoriaAcao
 
 def criar_auditoria_repository(db: Session, tabela: AuditoriaTabela, registro_id: int, acao: AuditoriaAcao, 
@@ -13,3 +14,16 @@ def criar_auditoria_repository(db: Session, tabela: AuditoriaTabela, registro_id
     )
     db.add(registro)         
     return registro
+
+def listar_auditoria_repository(db: Session, limit: int, offset: int,
+                                tabela: AuditoriaTabela | None = None,
+                                acao: AuditoriaAcao | None = None):
+    query = select(Auditoria)
+
+    if tabela is not None:
+        query = query.where(Auditoria.tabela == tabela)
+    if acao is not None:
+        query = query.where(Auditoria.acao == acao)
+
+    query = query.offset(offset).limit(limit)
+    return db.execute(query).scalars().all()
